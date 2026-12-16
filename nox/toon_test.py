@@ -23,11 +23,12 @@ lb.inputs["Emission Strength"].default_value = 0.6; liq.data.materials.append(lm
 toon.toonify_scene(key_dir=(-0.55, -0.75, 0.45))
 for mn in ("floor",):
     pass
-toon.freestyle(sc, 3.2)
+toon.ink_hull([o for o in sc.objects if o.name.startswith("Nox_") and o.type == "MESH" and not o.name.startswith(("Nox_Eye", "Nox_Teeth"))], 0.0028)
+toon.ink_hull([tube], 0.0015)
 sc.render.film_transparent = True
 fl.hide_render = True
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
-sc.render.engine = "CYCLES"; sc.cycles.samples = 8; sc.cycles.use_denoising = False
+sc.render.engine = "CYCLES"; sc.cycles.samples = 32; sc.cycles.use_denoising = False
 sc.view_settings.view_transform = "Standard"
 
 
@@ -40,12 +41,12 @@ def shoot(name, loc, target, lens, res):
 
 nox.gloves_ob.hide_render = True; tube.hide_render = liq.hide_render = True
 nox_char.expression(nox, "smirk"); nox_char.pose(nox, "explain", head=(0.05, -0.1, 1))
-shoot("t_portrait", (-0.42, eye[1] - 0.95, eye[2] - 0.02), (0, eye[1], eye[2] - 0.06), 75, (720, 960))
-shoot("t_full", (-1.3, -3.9, 1.05), (0, 0, 0.98), 50, (540, 960))
+shoot("t_portrait", (-0.42, eye[1] - 0.95, eye[2] - 0.02), (0, eye[1], eye[2] - 0.06), 75, (1080, 1440))
+shoot("t_full", (-1.3, -3.9, 1.05), (0, 0, 0.98), 50, (1080, 1920))
 nox.gloves_ob.hide_render = False; tube.hide_render = liq.hide_render = False
 nox_char.expression(nox, "fascinated", 0.7); nox_char.pose(nox, "lab")
 bpy.context.view_layer.update()
 hb = nox.rig.pose.bones["hand.R"]; tip = nox.rig.matrix_world @ hb.tail
 tube.location = tip + Vector((0.0, -0.03, 0.02)); liq.location = tube.location - Vector((0, 0, 0.03))
-shoot("t_lab", (0.55, eye[1] - 1.3, eye[2] - 0.15), (0, eye[1], eye[2] - 0.15), 55, (720, 960))
+shoot("t_lab", (0.55, eye[1] - 1.3, eye[2] - 0.15), (0, eye[1], eye[2] - 0.15), 55, (1080, 1440))
 print("DONE")

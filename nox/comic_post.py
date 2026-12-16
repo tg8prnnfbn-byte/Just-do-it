@@ -22,8 +22,8 @@ def comic(fg, preset="lab", seed=1):
     x = np.asarray(im).astype(np.float32) / 255
     x = x * np.array([1.04, 1.0, 0.94])                     # теплий тон
     rng = np.random.default_rng(seed)
-    g = rng.normal(0, 0.035, (H, W, 1)).astype(np.float32)
-    g = np.asarray(Image.fromarray(((g[..., 0] + 0.5) * 255).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))) / 255 - 0.5
+    g = rng.normal(0, 0.018, (H, W, 1)).astype(np.float32)
+    g = np.asarray(Image.fromarray(((g[..., 0] + 0.5) * 255).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.4))) / 255 - 0.5
     x = x + g[..., None] * 0.6
     v = 1 - 0.35 * np.clip((np.sqrt((np.mgrid[0:H, 0:W][1] / W - 0.5) ** 2 + (np.mgrid[0:H, 0:W][0] / H - 0.5) ** 2) - 0.3) / 0.45, 0, 1)
     x = x * v[..., None]

@@ -330,7 +330,7 @@ def build(gloves=False, location=(0, 0, 0), coat=True):
     for e in (el, er):
         # синці під очима
         dx, dz = (P[:, 0] - e[0]) / 0.021, (P[:, 2] - (e[2] - 0.017)) / 0.011
-        tint[:, 0] = np.maximum(tint[:, 0], (1 - _smooth(np.sqrt(dx**2 + dz**2), 0.35, 1.0)) * frontish * 0.85)
+        tint[:, 0] = np.maximum(tint[:, 0], (1 - _smooth(np.sqrt(dx**2 + dz**2), 0.35, 1.0)) * frontish * 0.55)
         # брови: дуга над оком, звужується до скроні
         side = np.sign(e[0]); u = (P[:, 0] - e[0]) * side / 0.026          # -1 до перенісся, +1 до скроні
         zc = e[2] + 0.019 + 0.0045 * (1 - u**2) - 0.002 * u
